@@ -1585,15 +1585,15 @@
     // 美食与咖啡各选项专属实拍图映射
     const SHOP_MEDIA_MAP = {
       "d0-3": ["food_crayfish", "food_bbq", "food_lotus_soup", "food_beef_noodle"],
-      "d1-1": ["food_wuchang_fish", "food_gongan_beef", "food_gongan_beef", "food_lotus_soup", "food_crayfish"],
+      "d1-1": ["food_songziji", "food_wuchang_fish", "food_gongan_beef", "food_gongan_beef", "food_lotus_soup", "food_crayfish"],
       "d1-4": ["food_liaodi_seafood", "food_laziyu", "food_wuchang_fish", "food_bbq"],
       "d2-2": ["food_songziji", "food_youbing_shaomai", "food_reganmian", "food_lotus_soup", "food_gongan_beef"],
       "d2-3": ["food_tanhualin_cafe", "food_cat_cafe", "food_bagong_tea", "food_tanhualin_cafe"],
-      "d2-6": ["food_crayfish", "food_crayfish", "food_wuchang_fish", "food_bbq", "food_yuyangji"],
+      "d2-6": ["food_songziji", "food_crayfish", "food_crayfish", "food_wuchang_fish", "food_bbq", "food_yuyangji"],
       "d3-2": ["food_jiguanjiao", "food_youbing_shaomai", "food_beef_noodle", "food_beef_noodle"],
       "d3-3": ["food_xiashi_casserole", "food_crab_noodle", "food_shengjian_doupi", "food_beef_noodle", "food_xiashi_casserole"],
       "d3-4": ["food_cat_cafe", "food_cat_cafe", "food_bagong_tea", "food_tanhualin_cafe"],
-      "d3-5": ["food_yuyangji", "food_liupangzi", "food_gongan_beef", "food_lotus_soup"],
+      "d3-5": ["food_songziji", "food_yuyangji", "food_liupangzi", "food_gongan_beef", "food_lotus_soup"],
       "d4-2": ["food_lotus_soup", "food_wuchang_fish", "food_liupangzi", "food_lotus_soup"]
     };
 
@@ -1744,10 +1744,16 @@
               id: "d1-1",
               time: "11:45",
               kind: "meal",
-              kindLabel: "🔥 武昌刁角苍蝇馆 & 楚菜 · 5选",
-              title: "睡饱第一顿正餐：家门口水果湖苍蝇馆 / 热腾腾楚菜",
-              desc: "酒店旁水果湖与楚河汉街藏着多家硬核地道馆子，吃完打车 5–10 分钟或慢走几步即可丝滑进湖北省博物馆看下午场：",
+              kindLabel: "🔥 武昌刁角苍蝇馆 & 烧鸡公 · 6选",
+              title: "睡饱第一顿正餐：本地人私藏烧鸡公 / 水果湖苍蝇馆 / 楚菜",
+              desc: "酒店旁石牌岭、水果湖与楚河汉街藏着多家零网红滤镜的硬核地道馆子，吃完打车 5–15 分钟即可丝滑进湖北省博物馆看下午场：",
               options: [
+                {
+                  name: "巨鲸特色酒店（武昌石牌岭总店 · 本地土著烧鸡公老馆）",
+                  tag: "🔥🌶️🌶️🌶️ 石牌岭现杀烧鸡公",
+                  dishes: "招牌回味烧鸡公（活鸡现杀现炒）、飘香辣子鱼、武昌小滋家常小炒、浓汤下宽粉拌饭",
+                  tip: "老武昌人聚会喝酒的社区老馆子，零网红包装！距酒店打车约 15 分钟，现杀烧鸡公香辣醇厚、鸡肉弹嫩不柴，吃完下宽粉或泡白米饭超级上头。"
+                },
                 {
                   name: "水果湖老味鱼庄（水果湖步行街刁角苍蝇馆 · 抖音爆火）",
                   tag: "🔥🌶️🌶️🌶️ 巷子深处活鱼神店",
@@ -1972,10 +1978,16 @@
               id: "d2-6",
               time: "18:45",
               kind: "meal",
-              kindLabel: "🦞 江汉路顺向逛吃 & 晚餐 · 5选",
-              title: "江汉路热乎大餐 / 百年洋房虾庄与烟火夜市",
-              desc: "下船即达武汉关码头！可顺着「江汉关博物馆（打卡整点钟声）→ 水塔美食街 → 江汉路步行街」一路暖和逛吃，或直接钻进老汉口苍蝇馆大快朵颐：",
+              kindLabel: "🦞 江汉路老牌烧鸡公 & 晚餐 · 6选",
+              title: "老汉口现杀烧鸡公 / 江汉路百年洋房虾庄与烟火夜市",
+              desc: "下船即达武汉关码头！可先去前进四路老汉口土著馆子炫一锅现杀烧鸡公，或顺着「江汉关博物馆 → 水塔美食街 → 江汉路步行街」一路暖和逛吃：",
               options: [
+                {
+                  name: "水货火锅城（汉口前进四路老店 · 老汉口现杀烧鸡公）",
+                  tag: "🔥🌶️🌶️🌶️ 汉口伢私藏烧鸡公",
+                  dishes: "现杀老汉口烧鸡公（重油重辣越煮越入味）、下锅魔芋/宽粉/生热干面吸汁、香辣虾",
+                  tip: "别被店名劝退！藏在江汉路旁前进四路几十年的硬核苍蝇馆，活鸡现杀现炒、零网红滤镜，轮渡下船步行或打车 5 分钟即达，吃完鸡肉加份热干面收汁封神！"
+                },
                 {
                   name: "肥肥虾庄（江汉路红房子店 / 黄鹤楼联名店）",
                   tag: "🌶️🌶️🌶️ 百年洋房吃虾",
@@ -2149,10 +2161,16 @@
               id: "d3-5",
               time: "17:45",
               kind: "meal",
-              kindLabel: "🔥 登船前老汉口晚餐 · 4选",
+              kindLabel: "🔥 登船前老汉口烧鸡公 & 晚餐 · 5选",
               title: "汉口江滩周边热乎晚餐（距知音号码头 5–10 分钟）",
               desc: "就在黎黄陂路同一片区！不用跨江奔波，挑一家距知音号码头 5–10 分钟车程的老汉口硬核热菜馆，18:55 吃饱暖身从容溜达去登船：",
               options: [
+                {
+                  name: "光头砂锅·荆州家常菜（汉口京汉大道 / 大智路老店）",
+                  tag: "🔥🌶️🌶️🌶️ 距码头8分钟·椒麻烧鸡公",
+                  dishes: "招牌椒麻烧鸡公（藤椒清香现炒砂锅慢煨）、荆州家常现炒小菜、浓汤泡白米饭",
+                  tip: "大智路吉庆街旁开了多年的老牌荆州苍蝇馆，没有营销噱头、饭点全是本地街坊！椒麻烧鸡公藤椒鲜麻、鸡肉紧实不柴，吃完顺路溜达去知音号码头超安逸。"
+                },
                 {
                   name: "龚兴城鱼羊吉·家传湖北菜（汉口苗栗路店 · 抖音爆火）",
                   tag: "🔥🌶️🌶️ 距码头8分钟",
