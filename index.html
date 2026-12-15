@@ -1465,6 +1465,107 @@
     .welcome-enter-btn:active {
       transform: scale(0.97);
     }
+
+    /* 跨设备一键同步链接弹窗 */
+    .sync-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 280;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px;
+      background: rgba(20, 14, 12, 0.62);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .sync-modal.open {
+      display: flex;
+    }
+
+    .sync-card {
+      width: 100%;
+      max-width: 368px;
+      border-radius: 24px;
+      background: var(--surface-solid);
+      border: 1px solid var(--border);
+      box-shadow: 0 24px 56px rgba(16, 10, 8, 0.42);
+      padding: 20px 18px 18px;
+      color: var(--text);
+    }
+
+    .sync-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+
+    .sync-title {
+      font-size: 16px;
+      font-weight: 800;
+      margin: 0;
+    }
+
+    .sync-close {
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text-muted);
+      border-radius: 999px;
+      padding: 4px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .sync-stats {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--primary);
+      background: var(--primary-soft);
+      border-radius: 12px;
+      padding: 8px 12px;
+      margin-bottom: 12px;
+    }
+
+    .sync-desc {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin: 0 0 10px;
+    }
+
+    .sync-url-box {
+      width: 100%;
+      border: 1px solid var(--border);
+      background: var(--surface-soft);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 9px 11px;
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      margin-bottom: 12px;
+      outline: none;
+    }
+
+    .sync-copy-btn {
+      width: 100%;
+      border: none;
+      background: var(--primary-grad);
+      color: #ffffff;
+      font-size: 13.5px;
+      font-weight: 800;
+      padding: 11px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(195, 85, 60, 0.28);
+    }
+
+    .sync-copy-btn:active {
+      transform: scale(0.98);
+    }
   </style>
 </head>
 <body>
@@ -1482,6 +1583,7 @@
             <span class="hero-pill">🌶️ 睡懒觉·无辣不欢</span>
           </div>
           <div class="hero-actions-top">
+            <button id="shareSyncBtn" class="glass-btn" type="button" title="生成跨设备同步链接">📤 同步</button>
             <button id="openWelcomeBtn" class="glass-btn" type="button" title="重温欢迎贺卡">💌 欢迎卡</button>
             <button id="themeToggleBtn" class="glass-btn" type="button" title="切换暖冬落日/蓝调星夜">🌌 蓝调星夜</button>
           </div>
@@ -1535,6 +1637,20 @@
         <span id="lightboxCaption"></span>
         <button id="lightboxCloseBtn" class="lightbox-close" type="button">✕ 关闭</button>
       </div>
+    </div>
+  </div>
+
+  <!-- 跨设备一键同步链接弹窗 -->
+  <div id="syncModal" class="sync-modal" role="dialog" aria-modal="true" aria-label="同步我的路书选择">
+    <div class="sync-card">
+      <div class="sync-head">
+        <h3 class="sync-title">📤 跨设备同步我的选择</h3>
+        <button id="syncCloseBtn" class="sync-close" type="button">✕ 关闭</button>
+      </div>
+      <div id="syncStatsBox" class="sync-stats">❤️ 已锁定 0 项本餐首选 · ✅ 已勾选 0 项清单</div>
+      <p class="sync-desc">复制下方专属链接，发到微信或电脑浏览器打开，即可自动还原全部「本餐首选」与打勾进度：</p>
+      <input id="syncUrlInput" class="sync-url-box" type="text" readonly value="" aria-label="专属同步链接" />
+      <button id="syncCopyBtn" class="sync-copy-btn" type="button">📋 一键复制同步链接</button>
     </div>
   </div>
 
@@ -2732,7 +2848,8 @@
             <input id="customTodoInput" class="todo-input" type="text" placeholder="如：拍立得相纸、隐形眼镜、发卷..." maxlength="40" />
             <button id="addTodoBtn" class="btn-mini primary" type="button">添加</button>
           </div>
-          <div class="reset-row">
+          <div class="reset-row" style="gap:8px;flex-wrap:wrap;">
+            <button id="syncFromChecklistBtn" class="btn-mini primary" type="button">📤 生成同步链接</button>
             <button id="resetCheckBtn" class="btn-mini" type="button">🔄 重置全部勾选</button>
           </div>
         </section>
@@ -2894,6 +3011,11 @@
         });
       }
 
+      const syncFromChecklistBtn = document.getElementById("syncFromChecklistBtn");
+      if (syncFromChecklistBtn) {
+        syncFromChecklistBtn.addEventListener("click", openSyncModal);
+      }
+
       const resetBtn = document.getElementById("resetCheckBtn");
       if (resetBtn) {
         let confirmPending = false;
@@ -3007,6 +3129,141 @@
       if (e.target === document.getElementById("welcomeModal")) closeWelcomeModal();
     });
 
+    // 跨设备一键同步链接编码 / 解码（零服务器支持本餐首选、清单勾选与自定义待办同步）
+    function encodeSyncPayload() {
+      const payload = {};
+      if (state.favorites && Object.keys(state.favorites).length) {
+        payload.f = state.favorites;
+      }
+      const checkedIds = Object.keys(state.checkedMap || {}).filter(k => state.checkedMap[k]);
+      if (checkedIds.length) {
+        payload.c = checkedIds;
+      }
+      if (Array.isArray(state.customTodos) && state.customTodos.length) {
+        payload.t = state.customTodos.map(it => [it.id, it.label]);
+      }
+      if (state.theme === "starlight") {
+        payload.th = "s";
+      }
+      const jsonStr = JSON.stringify(payload);
+      if (jsonStr === "{}") return "";
+      const b64 = btoa(unescape(encodeURIComponent(jsonStr)));
+      return b64.replace(/\+/g, "-").replace(/\//g, "_").replace(/=+$/, "");
+    }
+
+    function decodeSyncPayload(code) {
+      if (!code || typeof code !== "string") return null;
+      try {
+        let b64 = code.replace(/-/g, "+").replace(/_/g, "/");
+        while (b64.length % 4) b64 += "=";
+        const jsonStr = decodeURIComponent(escape(atob(b64)));
+        const obj = JSON.parse(jsonStr);
+        return (obj && typeof obj === "object") ? obj : null;
+      } catch (e) {
+        return null;
+      }
+    }
+
+    function buildSyncURL() {
+      const code = encodeSyncPayload();
+      const isHttp = location.protocol === "http:" || location.protocol === "https:";
+      const base = isHttp ? (location.origin + location.pathname) : "https://wuhan.sana33.me/";
+      return code ? `${base}?s=${code}` : base;
+    }
+
+    function importSyncFromURL() {
+      try {
+        const params = new URLSearchParams(location.search);
+        let code = params.get("s");
+        if (!code && location.hash && location.hash.startsWith("#s=")) {
+          code = location.hash.slice(3);
+        }
+        if (!code) return false;
+        const payload = decodeSyncPayload(code);
+        if (!payload) return false;
+
+        if (payload.f && typeof payload.f === "object") {
+          state.favorites = payload.f;
+          Object.keys(payload.f).forEach(mealId => {
+            state.activeMealOption[mealId] = Number(payload.f[mealId]);
+          });
+          saveJSON(STORAGE_KEYS.favorites, state.favorites);
+        }
+        if (Array.isArray(payload.c)) {
+          const nextChecked = {};
+          payload.c.forEach(id => { nextChecked[id] = true; });
+          state.checkedMap = nextChecked;
+          saveJSON(STORAGE_KEYS.checked, state.checkedMap);
+        }
+        if (Array.isArray(payload.t)) {
+          state.customTodos = payload.t
+            .filter(pair => Array.isArray(pair) && pair[0] && pair[1])
+            .map(pair => ({ id: String(pair[0]), label: String(pair[1]) }));
+          saveJSON(STORAGE_KEYS.customTodos, state.customTodos);
+        }
+        if (payload.th === "s") {
+          state.theme = "starlight";
+          saveJSON(STORAGE_KEYS.theme, state.theme);
+        }
+
+        if (window.history && window.history.replaceState) {
+          window.history.replaceState(null, "", location.pathname);
+        }
+
+        const favCnt = Object.keys(state.favorites || {}).length;
+        const chkCnt = Object.keys(state.checkedMap || {}).filter(k => state.checkedMap[k]).length;
+        closeWelcomeModal();
+        setTimeout(() => {
+          showToast(`✨ 已同步 ${favCnt} 项本餐首选 · ${chkCnt} 项清单勾选！`);
+        }, 250);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function openSyncModal() {
+      const favCnt = Object.keys(state.favorites || {}).length;
+      const chkCnt = Object.keys(state.checkedMap || {}).filter(k => state.checkedMap[k]).length;
+      const customCnt = (state.customTodos || []).length;
+      const url = buildSyncURL();
+      const statsEl = document.getElementById("syncStatsBox");
+      const inputEl = document.getElementById("syncUrlInput");
+      if (statsEl) {
+        statsEl.textContent = customCnt > 0
+          ? `❤️ 已锁定 ${favCnt} 项本餐首选 · ✅ 已勾选 ${chkCnt} 项 · ➕ ${customCnt} 条自定义`
+          : `❤️ 已锁定 ${favCnt} 项本餐首选 · ✅ 已勾选 ${chkCnt} 项清单`;
+      }
+      if (inputEl) inputEl.value = url;
+      document.getElementById("syncModal").classList.add("open");
+    }
+
+    function closeSyncModal() {
+      document.getElementById("syncModal").classList.remove("open");
+    }
+
+    document.getElementById("shareSyncBtn").addEventListener("click", openSyncModal);
+    document.getElementById("syncCloseBtn").addEventListener("click", closeSyncModal);
+    document.getElementById("syncModal").addEventListener("click", (e) => {
+      if (e.target === document.getElementById("syncModal")) closeSyncModal();
+    });
+    document.getElementById("syncUrlInput").addEventListener("click", (e) => {
+      e.target.select();
+    });
+    document.getElementById("syncCopyBtn").addEventListener("click", () => {
+      const url = document.getElementById("syncUrlInput").value;
+      const favCnt = Object.keys(state.favorites || {}).length;
+      const chkCnt = Object.keys(state.checkedMap || {}).filter(k => state.checkedMap[k]).length;
+      const tip = (favCnt || chkCnt)
+        ? `📤 已复制同步链接（含 ${favCnt} 项首选 · ${chkCnt} 项勾选）`
+        : "📤 已复制路书链接（当前暂无勾选状态）";
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(url).then(() => showToast(tip)).catch(() => fallbackCopy(url, tip));
+      } else {
+        fallbackCopy(url, tip);
+      }
+    });
+
     document.getElementById("lightboxCloseBtn").addEventListener("click", closeLightbox);
     document.getElementById("lightbox").addEventListener("click", (e) => {
       if (e.target === document.getElementById("lightbox")) closeLightbox();
@@ -3015,9 +3272,11 @@
       if (e.key === "Escape") {
         closeLightbox();
         closeWelcomeModal();
+        closeSyncModal();
       }
     });
 
+    importSyncFromURL();
     initSnowflakes();
     initWelcomeSnow();
     updateCountdown();
